@@ -212,6 +212,10 @@
         <span class="font-serif text-3xl sm:text-5xl font-bold text-espresso tracking-tight">NO. ${escapeHtml(no)}</span>
       </div>`;
     }
+    
+    function handleImgError(imgEl, no) {
+  	imgEl.parentElement.innerHTML = renderPlaceholder(no);
+    }
 
     function renderCard(p) {
       const no = p.no ?? "";
@@ -226,7 +230,7 @@
              alt="${safeTitle}"
              loading="lazy"
              class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-             onerror="this.parentElement.innerHTML = \`${renderPlaceholder(no).replace(/`/g, "\\`")}\`"
+             onerror="handleImgError(this, '${escapeHtml(no)}')"
            />`
         : renderPlaceholder(no);
 
