@@ -123,7 +123,7 @@
 
       <div class="flex items-center justify-between gap-3">
         <nav id="categoryBar" aria-label="Filter kategori" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <!-- Tombol kategori otomatis dibuat dari products.json -->
+          <!-- Tombol kategori otomatis dibuat dengan urutan terkunci -->
         </nav>
 
         <span id="productCount" class="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-espresso/60">
@@ -257,7 +257,13 @@
     }
 
     function buildCategoryButtons() {
-      const categories = ["Semua", ...new Set(PRODUCTS.map((p) => p.category || "Lainnya"))];
+      const order = ["Semua", "Atasan", "Bawahan", "Aksesoris", "Lainnya"];
+      const available = [...new Set(PRODUCTS.map((p) => p.category || "Lainnya"))];
+      const categories = [
+        ...order.filter((c) => c === "Semua" || available.includes(c)),
+        ...available.filter((c) => !order.includes(c))
+      ];
+
       categoryBar.innerHTML = categories
         .map((cat) => {
           const isActive = cat === state.category;
