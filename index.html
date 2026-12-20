@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spill Produk Katalog — Zine × Cherry (Large Image)</title>
+  <title>Spill Produk Katalog</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,7 +40,6 @@
       color: #2B1E1E;
     }
 
-    /* Sembunyikan scrollbar horizontal pada deretan filter di mobile */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -49,7 +48,6 @@
       scrollbar-width: none;
     }
 
-    /* Animasi muncul halus */
     @keyframes fadeUp {
       from {
         opacity: 0;
@@ -87,7 +85,6 @@
   <!-- ================= STICKY SEARCH & FILTER BAR ================= -->
   <div class="sticky top-0 z-40 w-full bg-milk/95 backdrop-blur-md border-b border-espresso mt-4">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-col gap-2.5">
-      <!-- Baris Pencarian + Sort -->
       <div class="flex flex-col sm:flex-row gap-2">
         <div class="relative flex-1">
           <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-espresso/45">
@@ -124,39 +121,21 @@
         </select>
       </div>
 
-      <!-- Baris Filter Kategori + Counter -->
       <div class="flex items-center justify-between gap-3">
         <nav id="categoryBar" aria-label="Filter kategori" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button data-cat="Semua" class="cat-btn shrink-0 px-3 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] border border-espresso rounded-none transition cursor-pointer bg-blush text-espresso">
-            Semua
-          </button>
-          <button data-cat="Atasan" class="cat-btn shrink-0 px-3 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] border border-espresso rounded-none transition cursor-pointer bg-milk text-espresso hover:bg-blush/40">
-            Atasan
-          </button>
-          <button data-cat="Bawahan" class="cat-btn shrink-0 px-3 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] border border-espresso rounded-none transition cursor-pointer bg-milk text-espresso hover:bg-blush/40">
-            Bawahan
-          </button>
-          <button data-cat="Aksesoris" class="cat-btn shrink-0 px-3 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] border border-espresso rounded-none transition cursor-pointer bg-milk text-espresso hover:bg-blush/40">
-            Aksesoris
-          </button>
-          <button data-cat="Lainnya" class="cat-btn shrink-0 px-3 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] border border-espresso rounded-none transition cursor-pointer bg-milk text-espresso hover:bg-blush/40">
-            Lainnya
-          </button>
+          <!-- Tombol kategori otomatis dibuat dari products.json -->
         </nav>
 
         <span id="productCount" class="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-espresso/60">
-          12 Produk
+          Memuat...
         </span>
       </div>
     </div>
   </div>
 
-  <!-- ================= MAIN PRODUCT GRID (LARGE IMAGE FOCUS) ================= -->
+  <!-- ================= MAIN PRODUCT GRID ================= -->
   <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6">
-    <!-- 2 kolom di HP, 3 kolom di desktop dengan gap rapat agar foto sangat besar & menonjol -->
-    <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-      <!-- Kartu produk dirender melalui JavaScript -->
-    </div>
+    <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden max-w-md mx-auto text-center py-14 px-6 border border-espresso bg-blush-soft/40 mt-6 rounded-none">
@@ -171,6 +150,14 @@
       >
         Tampilkan Semua
       </button>
+    </div>
+
+    <!-- Error State -->
+    <div id="errorState" class="hidden max-w-md mx-auto text-center py-14 px-6 border border-espresso bg-blush-soft/40 mt-6 rounded-none">
+      <h2 class="font-serif text-xl font-bold text-cherry">Gagal memuat products.json</h2>
+      <p class="text-xs text-espresso/65 mt-1.5">
+        Pastikan file <code>products.json</code> berada di folder yang sama dengan <code>index.html</code>.
+      </p>
     </div>
   </main>
 
@@ -189,27 +176,12 @@
   <!-- ================= FOOTER ================= -->
   <footer class="w-full border-t border-espresso bg-blush-soft/40 py-6 px-4 text-center text-xs text-espresso/65 mt-auto">
     <p class="font-serif font-bold text-sm text-espresso">Spill Produk Katalog</p>
-    <p class="mt-1">Preview Magazine Zine × Cherry Blossom (Large Image Focus)</p>
+    <p class="mt-1">Klik tombol Beli di Shopee untuk membuka tautan produk.</p>
   </footer>
 
   <!-- ================= JAVASCRIPT ================= -->
   <script>
-    // 12 data dummy fashion (NO. 10 sengaja tanpa gambar untuk preview fallback)
-    const PRODUCTS = [
-      { no: 1, category: "Atasan", title: "Sakura Vneck Shirt Blouse Kemeja Korean Style", icon: "blouse", bg: "#F8ECEE", hasImage: true, link: "https://shopee.co.id" },
-      { no: 2, category: "Atasan", title: "Cardigan Rajut Crop Button Lembut Estetik", icon: "cardigan", bg: "#F4E5E7", hasImage: true, link: "https://shopee.co.id" },
-      { no: 3, category: "Bawahan", title: "Rok Midi Pleated Korean Skirt Cream", icon: "skirt", bg: "#FBF2F3", hasImage: true, link: "https://shopee.co.id" },
-      { no: 4, category: "Bawahan", title: "Celana Kulot Highwaist Anti Kusut Premium", icon: "culottes", bg: "#F3E1E4", hasImage: true, link: "https://shopee.co.id" },
-      { no: 5, category: "Aksesoris", title: "Canvas Tote Bag Minimalist Muat Laptop", icon: "tote", bg: "#F8ECEE", hasImage: true, link: "https://shopee.co.id" },
-      { no: 6, category: "Aksesoris", title: "Kacamata Hitam Retro Oval UV400", icon: "sunglasses", bg: "#F4E5E7", hasImage: true, link: "https://shopee.co.id" },
-      { no: 7, category: "Atasan", title: "Blouse Linen Oversize Lengan Balon Pastel", icon: "blouse", bg: "#FBF2F3", hasImage: true, link: "https://shopee.co.id" },
-      { no: 8, category: "Bawahan", title: "Highwaist Baggy Jeans Retro Light Wash", icon: "culottes", bg: "#F3E1E4", hasImage: true, link: "https://shopee.co.id" },
-      { no: 9, category: "Aksesoris", title: "Kalung Titanium Anti Karat Minimalis", icon: "necklace", bg: "#F8ECEE", hasImage: true, link: "https://shopee.co.id" },
-      { no: 10, category: "Lainnya", title: "Spill Outfit Viral Kekinian (Contoh Tanpa Foto)", icon: "hanger", bg: "#F8ECEE", hasImage: false, link: "https://shopee.co.id" },
-      { no: 11, category: "Lainnya", title: "Setelan OOTD Daily Comfort Knitwear", icon: "cardigan", bg: "#FBF2F3", hasImage: true, link: "https://shopee.co.id" },
-      { no: 12, category: "Aksesoris", title: "Shoulder Bag Kulit Sintetis Mini Estetik", icon: "tote", bg: "#F4E5E7", hasImage: true, link: "https://shopee.co.id" }
-    ];
-
+    let PRODUCTS = [];
     let state = {
       category: "Semua",
       search: "",
@@ -219,50 +191,13 @@
     const searchInput = document.getElementById("searchInput");
     const clearSearchBtn = document.getElementById("clearSearchBtn");
     const sortSelect = document.getElementById("sortSelect");
+    const categoryBar = document.getElementById("categoryBar");
     const productGrid = document.getElementById("productGrid");
     const emptyState = document.getElementById("emptyState");
+    const errorState = document.getElementById("errorState");
     const productCount = document.getElementById("productCount");
     const resetFilterBtn = document.getElementById("resetFilterBtn");
     const backToTopBtn = document.getElementById("backToTopBtn");
-    const catBtns = document.querySelectorAll(".cat-btn");
-
-    // Inline SVG Ilustrasi Fashion berukuran besar agar sebanding dengan kartu aspect-[2/3]
-    function getFashionSVG(type) {
-      const icons = {
-        blouse: `<svg class="w-28 h-28 sm:w-40 sm:h-40" viewBox="0 0 64 64" fill="none" stroke="#2B1E1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M24 10c2 5 14 5 16 0l10 6 6 14-10 4-3-8v28H21V26l-3 8-10-4 6-14 10-6z" fill="#9E2A2B" fill-opacity="0.08"/>
-          <path d="M32 18v36M28 24h8M28 32h8"/>
-        </svg>`,
-        cardigan: `<svg class="w-28 h-28 sm:w-40 sm:h-40" viewBox="0 0 64 64" fill="none" stroke="#2B1E1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 10h20l10 14-5 24-7-1-2-18v25H26V29l-2 18-7 1-5-24 10-14z" fill="#E8B4B8" fill-opacity="0.35"/>
-          <circle cx="32" cy="24" r="1.4" fill="#2B1E1E"/>
-          <circle cx="32" cy="34" r="1.4" fill="#2B1E1E"/>
-          <circle cx="32" cy="44" r="1.4" fill="#2B1E1E"/>
-        </svg>`,
-        skirt: `<svg class="w-28 h-28 sm:w-40 sm:h-40" viewBox="0 0 64 64" fill="none" stroke="#2B1E1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 12h24l10 42H10L20 12z" fill="#9E2A2B" fill-opacity="0.08"/>
-          <path d="M20 19h24M26 19l-4 35M32 19v35M38 19l4 35"/>
-        </svg>`,
-        culottes: `<svg class="w-28 h-28 sm:w-40 sm:h-40" viewBox="0 0 64 64" fill="none" stroke="#2B1E1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 10h28l5 44H35l-3-26-3 26H13l5-44z" fill="#E8B4B8" fill-opacity="0.3"/>
-          <path d="M18 18h28M32 10v14"/>
-        </svg>`,
-        tote: `<svg class="w-28 h-28 sm:w-40 sm:h-40" viewBox="0 0 64 64" fill="none" stroke="#2B1E1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 22h32l3 32H13l3-32z" fill="#9E2A2B" fill-opacity="0.08"/>
-          <path d="M23 22v-5a9 9 0 0 1 18 0v5"/>
-        </svg>`,
-        sunglasses: `<svg class="w-28 h-28 sm:w-40 sm:h-40" viewBox="0 0 64 64" fill="none" stroke="#2B1E1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="8" y="24" width="20" height="14" rx="7" fill="#2B1E1E" fill-opacity="0.14"/>
-          <rect x="36" y="24" width="20" height="14" rx="7" fill="#2B1E1E" fill-opacity="0.14"/>
-          <path d="M28 30h8M8 29l-2-5M56 29l2-5"/>
-        </svg>`,
-        necklace: `<svg class="w-28 h-28 sm:w-40 sm:h-40" viewBox="0 0 64 64" fill="none" stroke="#2B1E1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 12c0 17 6.5 29 15 29s15-12 15-29"/>
-          <circle cx="32" cy="47" r="6" fill="#9E2A2B" fill-opacity="0.18"/>
-        </svg>`
-      };
-      return icons[type] || icons.blouse;
-    }
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -272,27 +207,35 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderCard(p) {
-      const safeTitle = escapeHtml(p.title);
-      const safeCat = escapeHtml(p.category);
+    function renderPlaceholder(no) {
+      return `<div class="w-full h-full bg-blush-soft flex items-center justify-center p-6 select-none">
+        <span class="font-serif text-3xl sm:text-5xl font-bold text-espresso tracking-tight">NO. ${escapeHtml(no)}</span>
+      </div>`;
+    }
 
-      // Area foto 100% bersih tanpa badge/nomor di pojok kiri atas
-      const mediaContent = p.hasImage
-        ? `<div class="w-full h-full flex items-center justify-center p-6 transition-transform duration-500 ease-out group-hover:scale-105" style="background-color: ${p.bg};">
-             ${getFashionSVG(p.icon)}
-           </div>`
-        : `<div class="w-full h-full bg-blush-soft flex items-center justify-center p-6 select-none">
-             <span class="font-serif text-3xl sm:text-5xl font-bold text-espresso tracking-tight">NO. ${p.no}</span>
-           </div>`;
+    function renderCard(p) {
+      const no = p.no ?? "";
+      const safeTitle = escapeHtml(p.product_title || `Produk #${no}`);
+      const safeCat = escapeHtml(p.category || "Lainnya");
+      const safeLink = escapeHtml(p.affiliate_link || "#");
+      const imgPath = (p.product_image || "").trim();
+
+      const mediaContent = imgPath
+        ? `<img
+             src="${escapeHtml(imgPath)}"
+             alt="${safeTitle}"
+             loading="lazy"
+             class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+             onerror="this.parentElement.innerHTML = \`${renderPlaceholder(no).replace(/`/g, "\\`")}\`"
+           />`
+        : renderPlaceholder(no);
 
       return `
         <article class="fade-up group bg-milk border border-espresso rounded-none flex flex-col">
-          <!-- Foto Potret Tinggi (aspect-[2/3]) -->
-          <div class="aspect-[2/3] w-full overflow-hidden border-b border-espresso object-cover">
+          <div class="aspect-[2/3] w-full overflow-hidden border-b border-espresso bg-blush-soft">
             ${mediaContent}
           </div>
 
-          <!-- Footer Super Compact -->
           <div class="p-2 flex flex-col gap-1">
             <span class="text-[9px] font-bold uppercase tracking-wider text-cherry leading-none">
               ${safeCat}
@@ -301,7 +244,7 @@
               ${safeTitle}
             </h2>
             <a
-              href="${p.link}"
+              href="${safeLink}"
               target="_blank"
               rel="noopener noreferrer"
               class="mt-1 w-full text-center py-1 px-2 bg-cherry hover:bg-cherry-dark text-milk text-[10px] font-medium uppercase tracking-wider rounded-none transition-colors"
@@ -313,18 +256,46 @@
       `;
     }
 
+    function buildCategoryButtons() {
+      const categories = ["Semua", ...new Set(PRODUCTS.map((p) => p.category || "Lainnya"))];
+      categoryBar.innerHTML = categories
+        .map((cat) => {
+          const isActive = cat === state.category;
+          const classes = isActive
+            ? "cat-btn shrink-0 px-3 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] border border-espresso rounded-none transition cursor-pointer bg-blush text-espresso"
+            : "cat-btn shrink-0 px-3 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] border border-espresso rounded-none transition cursor-pointer bg-milk text-espresso hover:bg-blush/40";
+          return `<button data-cat="${escapeHtml(cat)}" class="${classes}">${escapeHtml(cat)}</button>`;
+        })
+        .join("");
+
+      categoryBar.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          buildCategoryButtons();
+          render();
+        });
+      });
+    }
+
     function render() {
       const q = state.search.trim().toLowerCase().replace(/^#/, "");
       const filtered = PRODUCTS.filter((p) => {
-        const matchCat = state.category === "Semua" || p.category === state.category;
+        const cat = p.category || "Lainnya";
+        const matchCat = state.category === "Semua" || cat === state.category;
         if (!matchCat) return false;
         if (!q) return true;
-        return String(p.no) === q || String(p.no).includes(q) || p.title.toLowerCase().includes(q);
+        const noStr = String(p.no ?? "");
+        const titleStr = String(p.product_title ?? "").toLowerCase();
+        return noStr === q || noStr.includes(q) || titleStr.includes(q);
       });
 
       filtered.sort((a, b) => {
-        if (state.sort === "title_asc") return a.title.localeCompare(b.title, "id");
-        return state.sort === "asc" ? a.no - b.no : b.no - a.no;
+        if (state.sort === "title_asc") {
+          return String(a.product_title ?? "").localeCompare(String(b.product_title ?? ""), "id");
+        }
+        return state.sort === "asc"
+          ? Number(a.no ?? 0) - Number(b.no ?? 0)
+          : Number(b.no ?? 0) - Number(a.no ?? 0);
       });
 
       productCount.textContent = `${filtered.length} Produk`;
@@ -338,16 +309,21 @@
       }
     }
 
-    function updateCategoryStyles() {
-      catBtns.forEach((btn) => {
-        const isActive = btn.dataset.cat === state.category;
-        btn.className = isActive
-          ? "cat-btn shrink-0 px-3 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] border border-espresso rounded-none transition cursor-pointer bg-blush text-espresso"
-          : "cat-btn shrink-0 px-3 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] border border-espresso rounded-none transition cursor-pointer bg-milk text-espresso hover:bg-blush/40";
-      });
+    async function loadProducts() {
+      try {
+        const res = await fetch("./products.json?v=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        PRODUCTS = await res.json();
+        errorState.classList.add("hidden");
+        buildCategoryButtons();
+        render();
+      } catch (err) {
+        console.error("Gagal memuat products.json:", err);
+        productCount.textContent = "0 Produk";
+        errorState.classList.remove("hidden");
+      }
     }
 
-    // Event Listeners
     searchInput.addEventListener("input", (e) => {
       state.search = e.target.value;
       clearSearchBtn.classList.toggle("hidden", !state.search);
@@ -367,20 +343,12 @@
       render();
     });
 
-    catBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.category = btn.dataset.cat;
-        updateCategoryStyles();
-        render();
-      });
-    });
-
     resetFilterBtn.addEventListener("click", () => {
       state.category = "Semua";
       state.search = "";
       searchInput.value = "";
       clearSearchBtn.classList.add("hidden");
-      updateCategoryStyles();
+      buildCategoryButtons();
       render();
     });
 
@@ -392,7 +360,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    render();
+    loadProducts();
   </script>
 </body>
 </html>
